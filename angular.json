@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "projects": {
+    "ferreteria-frontend": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "tsConfig": "tsconfig.app.json",
+            "styles": [
+              "src/styles.css"
+            ],
+            "outputPath": "dist/ferreteria-frontend"
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "ferreteria-frontend:build"
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": "a44489a2-2751-497f-9a53-8188c577d12d"
+  }
+}

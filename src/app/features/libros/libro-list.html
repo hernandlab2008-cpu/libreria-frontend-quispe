@@ -1,0 +1,25 @@
+<h1>Libros</h1>
+<p><label>Filtrar género
+  <select #f [disabled]="ocupado()" (change)="listar(f.value)">
+    <option value="">Todos</option>
+    @for (g of generos(); track g.id) {
+      <option [value]="g.id">{{ g.nombre }}</option>
+    }
+  </select>
+</label></p>
+@if (errorGeneros()) { <p class="error" role="alert">{{ errorGeneros() }}</p> }
+@if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+@if (ocupado()) { <p>Cargando libros...</p> }
+<table>
+  <thead><tr><th>Código</th><th>Título</th><th>Género</th><th>Formato</th><th>Precio</th><th>Stock</th></tr></thead>
+  <tbody>
+    @for (l of libros(); track l.id) {
+      <tr>
+        <td>{{ l.codigo }}</td><td>{{ l.titulo }}</td><td>{{ l.generoNombre }}</td>
+        <td>{{ l.formato }}</td><td>S/ {{ l.precio }}</td><td>{{ l.stock }}</td>
+      </tr>
+    } @empty {
+      <tr><td colspan="6">No hay libros</td></tr>
+    }
+  </tbody>
+</table>
