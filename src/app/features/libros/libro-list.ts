@@ -1,10 +1,11 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LibroService } from '../../core/services/libro.service';
 import { GeneroService } from '../../core/services/genero.service';
 import { Libro } from '../../core/models/libro';
 import { Genero } from '../../core/models/genero';
 
-@Component({ standalone: true, templateUrl: './libro-list.html' })
+@Component({ standalone: true, imports: [RouterLink], templateUrl: './libro-list.html' })
 export class LibroList implements OnInit {
   private service = inject(LibroService);
   private generosService = inject(GeneroService);
